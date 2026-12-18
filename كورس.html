@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste House - أفضل البرجر</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons (optional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #FF6F00;
+            --secondary: #E62117;
+            --bg: #FFFFFF;
+            --text: #333;
+            --text-light: #777;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cairo', sans-serif;
+        }
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(230,33,23,0.3);
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .review-star {
+            color: #FFC107;
+        }
+        .faq-question {
+            cursor: pointer;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,111,0,0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary">Taste House</a>
+            <button id="mobile-menu-btn" class="lg:hidden text-gray-700 focus:outline-none" onclick="toggleMenu()">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            <div id="mobile-menu" class="hidden lg:flex lg:items-center lg:space-x-6">
+                <a href="#home" class="nav-link text-gray-700 hover:text-primary">الرئيسية</a>
+                <a href="#menu" class="nav-link text-gray-700 hover:text-primary">القائمة</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-primary">عنّا</a>
+                <a href="#reviews" class="nav-link text-gray-700 hover:text-primary">التقييمات</a>
+                <a href="#faq" class="nav-link text-gray-700 hover:text-primary">الأسئلة الشائعة</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-primary">اتصل بنا</a>
+                <a href="#order" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-orange-600 transition">اطلب الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu (hidden by default, toggled) -->
+    <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-white shadow-lg lg:hidden">
+        <a href="#home" class="block px-4 py-2 nav-link hover:bg-gray-100">الرئيسية</a>
+        <a href="#menu" class="block px-4 py-2 nav-link hover:bg-gray-100">القائمة</a>
+        <a href="#about" class="block px-4 py-2 nav-link hover:bg-gray-100">عنّا</a>
+        <a href="#reviews" class="block px-4 py-2 nav-link hover:bg-gray-100">التقييمات</a>
+        <a href="#faq" class="block px-4 py-2 nav-link hover:bg-gray-100">الأسئلة الشائعة</a>
+        <a href="#contact" class="block px-4 py-2 nav-link hover:bg-gray-100">اتصل بنا</a>
+        <a href="#order" class="block bg-primary text-white px-4 py-2 text-center mt-2 rounded-full">اطلب الآن</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-b from-orange-50 to-white">
+        <div class="container mx-auto px-4 py-16 grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">استمتع بأفضل برجر في Taste House</h1>
+                <p class="text-lg text-gray-600 mb-6">جودة عالية ومكونات طازجة كل يوم</p>
+                <a href="#order" class="btn-primary inline-block bg-primary text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-orange-600 transition">اطلب الآن</a>
+            </div>
+            <div>
+                <img src="https://picsum.photos/seed/tastehero/800/600" alt="برجر شهي" class="w-full rounded-lg shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">مميزاتنا</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-lg shadow-md text-center">
+                    <i class="fas fa-leaf feature-icon text-primary"></i>
+                    <h3 class="text-xl font-semibold mb-2">مكونات طازجة</h3>
+                    <p class="text-gray-600">نستخدم أطعمة موسمية طازجة يومياً.</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-lg shadow-md text-center">
+                    <i class="fas fa-bolt feature-icon text-primary"></i>
+                    <h3 class="text-xl font-semibold mb-2">خدمة سريعة</h3>
+                    <p class="text-gray-600">توصيل طعامك في وقت قياسي.</p>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-lg shadow-md text-center">
+                    <i class="fas fa-home feature-icon text-primary"></i>
+                    <h3 class="text-xl font-semibold mb-2">توصيل للمنزل</h3>
+                    <p class="text-gray-600">نوصلك إلى باب بيتك بسرعة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">أشهر أنواع البرجر</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Burger 1 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://picsum.photos/seed/burger1/400/300" alt="برجر Classic" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Classic Beef</h3>
+                        <p class="text-gray-600 text-sm">لحم عجل مشوي مع صلصة خاصة</p>
+                        <p class="text-primary text-xl font-bold mt-2">12.99$</p>
+                    </div>
+                </div>
+                <!-- Burger 2 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://picsum.photos/seed/burger2/400/300" alt="برجر Chicken" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Chicken Deluxe</h3>
+                        <p class="text-gray-600 text-sm">دجاج مقلي مع خيار وطبقة جبن</p>
+                        <p class="text-primary text-xl font-bold mt-2">11.99$</p>
+                    </div>
+                </div>
+                <!-- Burger 3 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://picsum.photos/seed/burger3/400/300" alt="برجر Veggie" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Veggie King</h3>
+                        <p class="text-gray-600 text-sm">خضار طازجة مع صلصة خاصة</p>
+                        <p class="text-primary text-xl font-bold mt-2">10.99$</p>
+                    </div>
+                </div>
+                <!-- Burger 4 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://picsum.photos/seed/burger4/400/300" alt="برجر Bacon" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">Bacon Burger</h3>
+                        <p class="text-gray-600 text-sm">لحم نابح لحم مع بيكون</p>
+                        <p class="text-primary text-xl font-bold mt-2">13.99$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-4">عنّا</h2>
+                <p class="text-gray-600 mb-4">تأسس Taste House بهدف تقديم أشهى البرجر بجودة عالية وشغف لدينا. نؤمن بأن الطعام النابح يعود للحب والعائلة.</p>
+                <p class="text-gray-600">فريقنا من ماهرين يهتمون بتجربة كل عميل.</p>
+            </div>
+            <div>
+                <img src="https://picsum.photos/seed/team/800/500" alt="فريق العمل" class="w-full rounded-lg shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">تقييمات العملاء</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="text-yellow-500 mb-2">★★★★★</div>
+                    <p class="text-gray-700 mb-2">"أفضل برجر جربته!"</p>
+                    <p class="text-sm text-gray-500">- أحمد</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="text-yellow-500 mb-2">★★★★★</div>
+                    <p class="text-gray-700 mb-2">"قيمة مقابل السعر ممتازة"</p>
+                    <p class="text-sm text-gray-500">- سارة</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="text-yellow-500 mb-2">★★★★☆</div>
+                    <p class="text-gray-700 mb-2">"تجربة لذة مع التوصيل"</p>
+                    <p class="text-sm text-gray-500">- محمد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-3xl font-bold text-center mb-12">الأسئلة الشائعة</h2>
+            <div class="space-y-4">
+                <details class="bg-white p-4 rounded-lg shadow-sm">
+                    <summary class="faq-question font-semibold cursor-pointer">ما هي ساعات العمل؟</summary>
+                    <p class="mt-2 text-gray-600">نحن نعمل يومياً من 12:00 حتى 23:00.</p>
+                </details>
+                <details class="bg-white p-4 rounded-lg shadow-sm">
+                    <summary class="faq-question font-semibold cursor-pointer">هل لديكم توصيل؟</summary>
+                    <p class="mt-2 text-gray-600">نعم، نقدم خدمة التوصيل للمنازل في المناطق المجاورة.</p>
+                </details>
+                <details class="bg-white p-4 rounded-lg shadow-sm">
+                    <summary class="faq-question font-semibold cursor-pointer">هل يمكنني طلب برجر دون الدفع؟</summary>
+                    <p class="mt-2 text-gray-600">بالطبع، يمكنك الطلب أو الدفع عند الاستلام.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-2xl">
+            <h2 class="text-3xl font-bold text-center mb-12">اتصل بنا</h2>
+            <!-- Contact form -->
+            <form id="contact-form" class="space-y-4" onsubmit="handleSubmit(event)">
+                <input type="text" id="name" placeholder="الاسم" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" required>
+                <input type="email" id="email" placeholder="البريد الإلكتروني" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" required>
+                <textarea id="message" placeholder="الرسالة" rows="4" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" required></textarea>
+                <button type="submit" class="bg-primary text-white px-8 py-3 rounded-full hover:bg-orange-600 transition">أرسل</button>
+            </form>
+            <!-- Success message (hidden initially) -->
+            <div id="form-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg">
+                تم إرسال رسالتك بنجاح! سنعاود التواصل معك قريباً.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-2">Taste House</h3>
+                <p class="text-gray-400 text-sm">أفضل برجر في المدينة.</p>
+            </div>
+            <div>
+                <h4 class="mb-2">معلومات التواصل</h4>
+                <p>الهاتف: 0100 000 000</p>
+                <p>البريد: info@tastehouse.com</p>
+                <p>العنوان: شارع التحرير، القاهرة</p>
+            </div>
+            <div>
+                <h4 class="mb-2">وسائل التواصل</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="bg-black text-center py-4 text-sm text-gray-400">
+            &copy; 2025 Taste House. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactions -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            var menu = document.getElementById('mobile-menu');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            var navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Contact form handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            // Simulate sending
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
